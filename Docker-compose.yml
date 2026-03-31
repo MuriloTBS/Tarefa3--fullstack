@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Banco de Dados Relacional: MySQL
+  mysql-db:
+    image: mysql:8.0
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: meubanco
+      MYSQL_USER: user
+      MYSQL_PASSWORD: userpassword
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - shared_network
+
+  # Banco de Dados NoSQL: MongoDB
+
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb_server
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongoadmin
+      MONGO_INITDB_ROOT_PASSWORD: mongopassword
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - shared_network
+
+# Configuração da Network Compartilhada
+networks:
+  shared_network:
+    driver: bridge
+
+# Configuração dos Volumes (Persistência)
+volumes:
+  mysql_data:
+  mongodb_data:
